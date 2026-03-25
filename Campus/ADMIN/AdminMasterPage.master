@@ -1,0 +1,138 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="AdminMasterPage.master.cs" Inherits="ERPTrust.Campus.ADMIN.AdminMasterPage" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+
+    <title></title>
+    <!-- Bootstrap -->
+    <link href="~/Content/vendors/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link href="~/Content/vendors/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
+    <!-- NProgress -->
+    <link href="~/Content/vendors/nprogress/nprogress.css" rel="stylesheet" />
+    <!-- iCheck -->
+    <link href="~/Content/vendors/iCheck/skins/flat/green.css" rel="stylesheet" />
+
+    <!-- bootstrap-progressbar -->
+    <link href="~/Content/vendors/bootstrap-progressbar/css/bootstrap-progressbar-3.3.4.min.css" rel="stylesheet" />
+    <!-- JQVMap -->
+    <link href="~/Content/vendors/jqvmap/dist/jqvmap.min.css" rel="stylesheet" />
+    <!-- bootstrap-daterangepicker -->
+    <link href="~/Content/vendors/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+
+    <!-- Custom Theme Style -->
+    <link href="~/Content/build/css/custom.min.css" rel="stylesheet" />
+    <link href="~/Content/vendors/datatables.net-bs/css/dataTables.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/vendors/datatables.net-buttons-bs/css/buttons.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/vendors/datatables.net-fixedheader-bs/css/fixedHeader.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/vendors/datatables.net-responsive-bs/css/responsive.bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/vendors/datatables.net-scroller-bs/css/scroller.bootstrap.min.css" rel="stylesheet" />
+
+    <script type="text/javascript" src="../Scripts/SelectedChar.js"></script>
+    <link rel="stylesheet" href="../../CSS/Focus.css" />
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body class="nav-md">
+    <form id="form1" runat="server">
+        <asp:ScriptManager runat="server"></asp:ScriptManager>
+        <div class="container body">
+            <div class="main_container">
+                <div class="col-md-3 left_col">
+                    <div class="left_col scroll-view">
+                        <div class="navbar nav_title" style="border: 0;">
+                            <a href="#" class="site_title"><i class="fa fa-desktop"></i><span>Campus-ERP
+                            </span></a>
+                        </div>
+                        <asp:Label ID="Label1" runat="server" Text="Login Name" CssClass="font-weight-bolder text"></asp:Label>
+                        <asp:Label ID="lblName" runat="server" Text="User Name" CssClass="font-weight-bolder text ml-2"></asp:Label>
+                        <div class="clearfix">
+                        </div>
+                        <br />
+                        <!-- sidebar menu -->
+                        <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
+                            <div class="menu_section">
+                                <ul class="nav side-menu" id="Menu1" runat="server">
+                                    <li><a href="frmConstr.aspx"><i class="fa fa-home"></i>Trust Configuration<span class="label label-success pull-right"></span></a></li>
+                                </ul>
+                                <ul class="nav side-menu" id="Menu2" runat="server">
+                                </ul>
+                                <%--<asp:TreeView ID="TreeView2" runat="server" ImageSet="Arrows" LineImagesFolder="~/TreeLineImages"
+                                    CssClass="list-group my-2">
+                                    <Nodes>
+                                        <asp:TreeNode Text="Admin" Value="Admin">
+                                            <asp:TreeNode NavigateUrl="~/Campus/ADMIN/createUser.aspx" Text="Create User" Value="Create User"></asp:TreeNode>
+                                            <asp:TreeNode NavigateUrl="~/Campus/ADMIN/menumaster.aspx" Text="Menu Master" Value="Menu Master"></asp:TreeNode>
+                                            <asp:TreeNode NavigateUrl="~/Campus/ADMIN/users.aspx" Text="User List" Value="User List"></asp:TreeNode>
+                                            <asp:TreeNode NavigateUrl="~/Campus/ADMIN/frmChangeProfile.aspx" Text="Change Profile"
+                                                Value="Change Profile"></asp:TreeNode>
+                                            <asp:TreeNode NavigateUrl="~/Campus/ADMIN/frmShowHideTeacherFeedbackReport.aspx"
+                                                Text="Show Hide TeacherFeedbackReport" Value="Show Hide TeacherFeedbackReport"></asp:TreeNode>
+                                            <asp:TreeNode NavigateUrl="~/Campus/ADMIN/frmParameter.aspx"
+                                                Text="Parameter Setup" Value="Parameter Setup"></asp:TreeNode>
+                                        </asp:TreeNode>
+                                    </Nodes>
+                                    <NodeStyle CssClass="btn-link" />
+                                </asp:TreeView>--%>
+                                <%--<asp:TreeView ID="TreeView1" runat="server" ImageSet="Simple" NodeIndent="10" ShowLines="True">
+                                </asp:TreeView>--%>
+                            </div>
+                        </div>
+                        <!-- /sidebar menu -->
+
+                    </div>
+                </div>
+                <!-- top navigation -->
+                <div class="top_nav">
+                    <div class="nav_menu">
+                        <div class="nav toggle" id="myid" runat="server">
+                            <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                        </div>
+                        <nav class="nav navbar-nav">
+
+                            <ul class=" navbar-right">
+                                <asp:Label ID="lblHeading" runat="server" CssClass="h4" Font-Names="Calibri"></asp:Label>
+                                <li class="nav-item dropdown open" style="padding-left: 15px;">
+                                    <a href="javascript:;" class="user-profile dropdown-toggle" aria-haspopup="true" id="navbarDropdown" data-toggle="dropdown" aria-expanded="false">
+                                        <asp:Image ID="imgStudent" runat="server" ImageUrl="~/Images/empphoto.jpg" />
+                                        <asp:Label ID="Lbluserid" runat="server"></asp:Label>
+                                        <asp:Label ID="lbllogername2" runat="server" Visible="false"></asp:Label>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-usermenu pull-right" aria-labelledby="navbarDropdown">
+                                        <a class="dropdown-item" href="FrmProfile.aspx">Profile</a>
+
+                                        <a class="dropdown-item" href="../../Logout.aspx"><i class="fa fa-sign-out pull-right"></i>Log Out</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+                <!-- /top navigation -->
+                <!-- page content -->
+                <div class="right_col bg-white" role="main">
+                    <div>
+                        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                        </asp:ContentPlaceHolder>
+                    </div>
+                </div>
+                <!-- /page content -->
+                <!-- footer content -->
+                <footer>
+                    <div class="pull-right">
+                        Campus-ERP - Powered by <a href="https://dotcominfotech.co.in/">Dotcom Infotech Pvt. Ltd.</a>
+                    </div>
+                    <div class="clearfix"></div>
+                </footer>
+                <!-- /footer content -->
+            </div>
+        </div>
+    </form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/BootStrapJs") %>
+    </asp:PlaceHolder>
+</body>
+</html>
